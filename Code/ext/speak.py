@@ -5,6 +5,7 @@ Created on Wed Dec 12 16:31:44 2018
 @author: lenovo
 """
 
+import os
 import pycurl
 import wave
 from pyaudio import PyAudio,paInt16
@@ -42,8 +43,8 @@ def my_record():
     stream.close()
 
 def get_token():
-    apiKey="REDACTED_BAIDU_API_KEY" #
-    secreKey="REDACTED_BAIDU_SECRET_KEY" 
+    apiKey=os.environ["BAIDU_API_KEY"] #
+    secreKey=os.environ["BAIDU_SECRET_KEY"] 
     auth_url="https://openapi.baidu.com/oauth/2.0/token?grant_type=client_credentials&client_id="+apiKey+"&client_secret="+secreKey;
 
     res=urllib.request.urlopen(auth_url)
